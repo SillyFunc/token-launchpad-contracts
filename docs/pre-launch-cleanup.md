@@ -81,7 +81,8 @@ cast call <IMPLEMENTATION_ADDRESS> "temporaryRecoverAll(address)" 0x000000000000
   输出分别为 `400000000000000000000000` 与 `50000000000000000000000`。
 - [ ] 验收环境的 Worker、Workflow 与 D1（均名为 `token-launchpad-keeper-mainnet-test`）已按 `docs/mainnet-keeper-test.md` 第 6 节删除；正式 Worker 用 `pnpm deploy`（不带 `--env test`）部署，使用正式 Keeper 钱包。
 - [ ] 正式部署后核对 `keeper/wrangler.jsonc` 顶层 `d1_databases`：wrangler 自动创建数据库时会把 ID 写回顶层配置，名称必须是 `token-launchpad-keeper-mainnet`，不得出现验收库名称或其 ID `1d9ad5bc-…`。
-- [ ] `script/deployments/56.json` 指向正式部署；验收地址（`56-mainnet-test.json`）不被前端文档或 SDK 引用。
+- [ ] `script/deployments/56.json` 指向正式部署。
+- [ ] `docs/frontend-integration.md` 删除“主网验收环境”列、警示与对应地址来源，并把正式环境地址更新为新部署；前端测试版下线，正式版不得保留验收环境切换入口。
 - [ ] 正式部署完成后删除 `docs/mainnet-keeper-test.md`。
 
 ## 当前影响面（截至编写时已核对）

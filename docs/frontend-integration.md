@@ -32,10 +32,12 @@
 
 创建代币、配置预售与地址预留通过 `CoordinatorFactory`；认购、开盘、退款和领取直接调用对应实例。
 
-| 合约 | 地址 | 用途 |
-|---|---|---|
-| CoordinatorFactory | `0xb73bdF3E86737F64E6f624112069F9D282a68e35` | 发币、预售配置、地址预留、平台数据 |
-| TokenFactory | `0x0AA8E4edd3D00275B464daC30ac618a2aF14305a` | 仅只读预测代币地址；可通过 `coordinator.tokenFactory()` 获取 |
+| 合约 | 正式环境 | 主网验收环境 | 用途 |
+|---|---|---|---|
+| CoordinatorFactory | `0xb73bdF3E86737F64E6f624112069F9D282a68e35` | `0xf5723650A64a7b3F05D1544d540E77C57EcDD94D` | 发币、预售配置、地址预留、平台数据 |
+| TokenFactory | `0x0AA8E4edd3D00275B464daC30ac618a2aF14305a` | `0x9d132C13B24b9CaDa74dAbE11f4D3DE0f1814F2c` | 仅只读预测代币地址；可通过 `coordinator.tokenFactory()` 获取 |
+
+> **主网验收环境仅供团队的前端测试版使用**：该部署含仅限平台管理员调用的临时资产回收入口，正式上线前停用，不得向公众开放、宣传或引导真实用户发币。两套环境的代币、实例与数据互不相通，前端按所选环境整体切换 Coordinator 与 TokenFactory，不得混用。
 
 | 实例 | 地址获取方式 | 前端用途 |
 |---|---|---|
@@ -45,9 +47,9 @@
 | Dividend | `coordinator.tokenDividends(token)` | 查询与领取持币分红 |
 | Pancake Pair | `presale.lpAddress()` 或 `token.mainPool()` | 储备、价格与 LP 信息 |
 
-地址来源：[部署清单](../script/deployments/56.json)与[广播产物](../broadcast/Deploy.s.sol/56/run-latest.json)。模板地址不是用户业务入口。
+地址来源：正式环境见[部署清单](../script/deployments/56.json)与[广播产物](../broadcast/Deploy.s.sol/56/run-1791803167107.json)；主网验收环境见[部署清单](../script/deployments/56-mainnet-test.json)与[广播产物](../broadcast/Deploy.s.sol/56/run-1792486652868.json)。模板地址不是用户业务入口。
 
-> **对接状态:**当前主网金库的 `MIN_EXECUTION_AMOUNT()` 为 `0.0001 BNB`。源码版本为 `1 wei`，状态为 **pending deployment**，不能视为当前地址能力；前端展示执行下限时读取目标金库的 `MIN_EXECUTION_AMOUNT()`。
+> **对接状态:**正式环境金库的 `MIN_EXECUTION_AMOUNT()` 为 `0.0001 BNB`，源码版本 `1 wei` 为 **pending deployment**；主网验收环境已是 `1 wei`。前端展示执行下限时读取目标金库的 `MIN_EXECUTION_AMOUNT()`。
 
 ### 1.3 平台费用(读链获取,勿硬编码)
 
@@ -60,7 +62,7 @@
 
 ### 1.4 ABI 使用
 
-使用与目标部署匹配的编译产物 ABI，仅保留实际使用的函数、事件与错误定义。所需接口为 `CoordinatorFactory`、`PRESALE`、`FlapTaxTokenV3`、`BuybackVault`、`TaxProcessor`、`Dividend`，以及地址预测用的 `TokenFactory` 和报价用的 Pancake Pair / Router。不要将待部署接口绑定到现有地址。
+使用与目标部署匹配的编译产物 ABI，仅保留实际使用的函数、事件与错误定义。所需接口为 `CoordinatorFactory`、`PRESALE`、`FlapTaxTokenV3`、`BuybackVault`、`TaxProcessor`、`Dividend`，以及地址预测用的 `TokenFactory` 和报价用的 Pancake Pair / Router。主网验收环境使用当前源码的编译产物 ABI。不要将待部署接口绑定到现有地址。
 
 ---
 
